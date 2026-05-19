@@ -1,17 +1,19 @@
 {
-	"required": true,
-	"package": "net._zander46_.friendshield.mixin",
-	"compatibilityLevel": "JAVA_21",
-	"mixins": [
-		"ExampleMixin",
-		"FireworkRocketItemMixin",
-		"ClientPlayerEntityMixin",
-		"MobEntityMixin"
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
+  "required": true,
+  "package": "net._zander46_.friendshield.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ClientPlayerEntityMixin",
+    "ExampleMixin",
+    "FireworkRocketItemMixin",
+    "FurnaceCookTimeMixin",
+    "MobEntityMixin",
+    "ShapedRecipeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
 	}
 }

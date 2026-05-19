@@ -5,7 +5,9 @@ import net._zander46_.friendshield.ModEquipmentAssets;
 import net._zander46_.friendshield.sound.ModSounds;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.ConsumableComponents;
 import net.minecraft.component.type.EquippableComponent;
+import net.minecraft.component.type.FoodComponents;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.*;
 import net.minecraft.item.equipment.EquipmentAssetKeys;
@@ -38,6 +40,9 @@ public class ModItems {
             setting -> new Item(setting.jukeboxPlayable(ModSounds.ARIA_BASS_KEY)
                     .maxCount(1)
                     .rarity(Rarity.UNCOMMON)));
+
+    public static final Item PAINTED_APPLE = registerItem("painted_apple",
+            setting -> new Item(setting.food(ModFoodComponents.PAINTED_APPLE, ModConsumableComponents.PAINTED_APPLE)));
 
 
     private static Item registerItem(String name, Function<Item.Settings, Item> function) {

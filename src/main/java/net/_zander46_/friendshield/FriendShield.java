@@ -6,12 +6,18 @@ import net._zander46_.friendshield.block.ModBlocks;
 import net._zander46_.friendshield.block.entity.ModBlockEntities;
 import net._zander46_.friendshield.effect.ModEffects;
 import net._zander46_.friendshield.item.ModItems;
+import net._zander46_.friendshield.item.PaintedAppleRecipe;
 import net._zander46_.friendshield.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.recipe.RecipeSerializer;
+import net.minecraft.recipe.SpecialCraftingRecipe;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,6 +29,12 @@ public class FriendShield implements ModInitializer {
 	public static final String MOD_ID = "friendshield";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	public static final RecipeSerializer<? extends SpecialCraftingRecipe> PAINTED_APPLE_SERIALIZER =
+			Registry.register(Registries.RECIPE_SERIALIZER,
+					Identifier.of(MOD_ID, "crafting_special_painted_apple"),
+					new SpecialCraftingRecipe.SpecialRecipeSerializer<>(PaintedAppleRecipe::new)
+			);
+
 	@Override
 	public void onInitialize() {
 		ModSounds.registerSounds();
@@ -31,6 +43,7 @@ public class FriendShield implements ModInitializer {
 		ModBlockEntities.registerBlockEntites();
 		ModEffects.registerEffects();
 		//ModVillagers.registerVillagers();
+
 
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
@@ -74,6 +87,34 @@ public class FriendShield implements ModInitializer {
 									})
 							)
 					) // Конец ветки элитр
+					.then(literal("banned_furnace")
+							.then(argument("enabled", BoolArgumentType.bool())
+									.executes(context -> {
+										boolean value = BoolArgumentType.getBool(context, "enabled");
+										ModCommandManager.setBannedFurnaceMixin(value);
+
+										String status = value ? "§aВКЛЮЧЕН" : "§cВЫКЛЮЧЕН";
+										context.getSource().sendFeedback(() ->
+												Text.literal("Миксин banned_furnace теперь " + status), false);
+
+										return 1;
+									})
+							)
+					)
+					.then(literal("banned_gapples")
+							.then(argument("enabled", BoolArgumentType.bool())
+									.executes(context -> {
+										boolean value = BoolArgumentType.getBool(context, "enabled");
+										ModCommandManager.setBannedGApplesMixin(value);
+
+										String status = value ? "§aВКЛЮЧЕН" : "§cВЫКЛЮЧЕН";
+										context.getSource().sendFeedback(() ->
+												Text.literal("Миксин banned_gapples теперь " + status), false);
+
+										return 1;
+									})
+							)
+					)
 			);
 
 		});
