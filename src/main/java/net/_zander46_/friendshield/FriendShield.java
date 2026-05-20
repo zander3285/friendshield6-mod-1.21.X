@@ -7,10 +7,12 @@ import net._zander46_.friendshield.block.entity.ModBlockEntities;
 import net._zander46_.friendshield.effect.ModEffects;
 import net._zander46_.friendshield.item.ModItems;
 import net._zander46_.friendshield.item.PaintedAppleRecipe;
+import net._zander46_.friendshield.misc.EnderChestDelayManager;
 import net._zander46_.friendshield.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.SpecialCraftingRecipe;
 import net.minecraft.registry.Registries;
@@ -115,8 +117,28 @@ public class FriendShield implements ModInitializer {
 									})
 							)
 					)
+					.then(literal("banned_echest")
+							.then(argument("enabled", BoolArgumentType.bool())
+									.executes(context -> {
+										boolean value = BoolArgumentType.getBool(context, "enabled");
+										ModCommandManager.setBannedEchestMixin(value);
+
+										String status = value ? "§aВКЛЮЧЕН" : "§cВЫКЛЮЧЕН";
+										context.getSource().sendFeedback(() ->
+												Text.literal("Миксин banned_echest теперь " + status), false);
+
+										return 1;
+									})
+							)
+					)
 			);
 
+		});
+
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (var player : server.getPlayerManager().getPlayerList()) {
+				EnderChestDelayManager.playerTick(player);
+			}
 		});
 	}
 }

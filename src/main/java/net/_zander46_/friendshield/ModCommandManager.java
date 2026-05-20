@@ -19,4 +19,8 @@ public class ModCommandManager {
     public static boolean isBannedGApplesMixinEnabled() {return BannedGApplesMixin;}
     public static void setBannedGApplesMixin(boolean enabled) {BannedGApplesMixin = enabled;}
 
+    private static boolean BannedEchestMixin = true;
+    public static boolean isBannedEchestMixinEnabled() {return BannedEchestMixin;}
+    public static void setBannedEchestMixin(boolean enabled) {BannedEchestMixin = enabled;}
+
 }

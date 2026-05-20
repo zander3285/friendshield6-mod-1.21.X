@@ -4,11 +4,13 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ClientPlayerEntityMixin",
+    "EnderChestBlockMixin",
     "ExampleMixin",
     "FireworkRocketItemMixin",
     "FurnaceCookTimeMixin",
     "MobEntityMixin",
-    "ShapedRecipeMixin"
+    "ShapedRecipeMixin",
+    "SlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1
