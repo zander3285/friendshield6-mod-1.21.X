@@ -9,8 +9,8 @@
     "FireworkRocketItemMixin",
     "FurnaceCookTimeMixin",
     "MobEntityMixin",
-    "ShapedRecipeMixin",
-    "SlotMixin"
+    "SlotMixin",
+    "ShapedRecipeMixin"
   ],
   "injectors": {
     "defaultRequire": 1
