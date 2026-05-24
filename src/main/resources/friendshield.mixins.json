@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractFurnaceBlockEntityMixin",
     "ClientPlayerEntityMixin",
+    "CraftingScreenHandlerMixin",
     "EnderChestBlockMixin",
     "EnderChestInventoryAccessor",
     "ExampleMixin",

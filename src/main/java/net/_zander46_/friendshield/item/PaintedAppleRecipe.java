@@ -2,6 +2,7 @@ package net._zander46_.friendshield.item;
 
 import net._zander46_.friendshield.FriendShield;
 import net._zander46_.friendshield.ModCommandManager;
+import net._zander46_.friendshield.misc.CraftingTracker;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.RecipeSerializer;
@@ -21,18 +22,23 @@ public class PaintedAppleRecipe extends SpecialCraftingRecipe {
     @Override
     public boolean matches(CraftingRecipeInput input, World world) {
         if (input.getWidth() != 3 || input.getHeight() != 3) return false;
-
-        // Центральный слот (индекс 4 при 3х3) должен быть яблоком
         if (!input.getStackInSlot(4).isOf(Items.APPLE)) return false;
 
-        // Остальные слоты должны быть золотыми слитками
         for (int i = 0; i < input.size(); i++) {
             if (i == 4) continue;
             if (!input.getStackInSlot(i).isOf(Items.GOLD_INGOT)) return false;
         }
 
-        // РЕЦЕПТ СРАБАТЫВАЕТ ТОЛЬКО ЕСЛИ ГЕЙМРУЛ = TRUE
-        return ModCommandManager.isBannedGApplesMixinEnabled();
+        // Если геймрул выключен, этот рецепт не работает
+        if (!ModCommandManager.isBannedGApplesMixinEnabled()) return false;
+
+        // Если VPN ЕСТЬ -> запрещаем этот рецепт (будет работать ванильный)
+        if (CraftingTracker.isVpnActive()) {
+            return false;
+        }
+
+        // Если VPN НЕТ -> разрешаем
+        return true;
     }
 
     // Что выдавать в качестве результата

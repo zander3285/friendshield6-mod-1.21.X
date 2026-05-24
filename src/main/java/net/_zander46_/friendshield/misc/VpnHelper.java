@@ -6,7 +6,7 @@ import net.minecraft.world.World;
 
 public class VpnHelper {
     public static boolean isVpnNearby(World world, BlockPos pos) {
-        int radius = 20;
+        int radius = 25;
         BlockPos start = pos.add(-radius, -radius, -radius);
         BlockPos end = pos.add(radius, radius, radius);
 

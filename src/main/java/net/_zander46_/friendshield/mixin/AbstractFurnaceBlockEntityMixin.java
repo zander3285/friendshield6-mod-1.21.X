@@ -2,6 +2,7 @@ package net._zander46_.friendshield.mixin;
 
 import net._zander46_.friendshield.block.ModBlocks;
 import net._zander46_.friendshield.misc.IFurnaceBoostable;
+import net._zander46_.friendshield.misc.VpnHelper;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -37,21 +38,7 @@ public abstract class AbstractFurnaceBlockEntityMixin implements IFurnaceBoostab
         boostable.friendshield$setCheckTimer(boostable.friendshield$getCheckTimer() - 1);
         if (boostable.friendshield$getCheckTimer() <= 0) {
             boostable.friendshield$setCheckTimer(100); // Проверка раз в 5 секунд (100 тиков)
-            boostable.friendshield$setVpnAbsent(checkForVpnBlock(world, pos));
+            boostable.friendshield$setVpnAbsent(VpnHelper.isVpnNearby(world, pos));
         }
-    }
-
-    @Unique
-    private static boolean checkForVpnBlock(World world, BlockPos pos) {
-        int radius = 20;
-        BlockPos start = pos.add(-radius, -radius, -radius);
-        BlockPos end = pos.add(radius, radius, radius);
-
-        for (BlockPos currentPos : BlockPos.iterate(start, end)) {
-            if (world.getBlockState(currentPos).isOf(ModBlocks.VPN_BLOCK)) {
-                return false;
-            }
-        }
-        return true;
     }
 }
