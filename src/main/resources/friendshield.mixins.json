@@ -3,19 +3,21 @@
   "package": "net._zander46_.friendshield.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractFurnaceBlockEntityMixin",
     "ClientPlayerEntityMixin",
     "EnderChestBlockMixin",
+    "EnderChestInventoryAccessor",
     "ExampleMixin",
     "FireworkRocketItemMixin",
     "FurnaceCookTimeMixin",
     "MobEntityMixin",
-    "SlotMixin",
-    "ShapedRecipeMixin"
+    "ShapedRecipeMixin",
+    "SlotMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  }
 }

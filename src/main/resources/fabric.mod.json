@@ -23,14 +23,15 @@
 		],
 		"fabric-datagen": [
 			"net._zander46_.friendshield.FriendShieldDataGenerator"
+		],
+		"client": [
+			"net._zander46_.friendshield.FriendShieldClient"
 		]
 	},
 	"mixins": [
 		"friendshield.mixins.json"
 	],
-	"client": [
-		"net._zander46_.friendshield.FriendShieldClient"
-	],
+
 	"depends": {
 		"fabricloader": ">=0.19.2",
 		"minecraft": "~1.21.11",

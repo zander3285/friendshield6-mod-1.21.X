@@ -1,6 +1,7 @@
 package net._zander46_.friendshield.mixin;
 
 import net._zander46_.friendshield.ModCommandManager;
+import net._zander46_.friendshield.misc.IFurnaceBoostable;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.item.FuelRegistry;
 import net.minecraft.item.ItemStack;
@@ -13,26 +14,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractFurnaceBlockEntity.class)
 public class FurnaceCookTimeMixin {
 
-    // Перехватываем статический метод получения времени готовки
     @Inject(method = "getCookTime", at = @At("RETURN"), cancellable = true)
     private static void onGetCookTime(ServerWorld world, AbstractFurnaceBlockEntity blockEntity, CallbackInfoReturnable<Integer> cir) {
-        int originalCookTime = cir.getReturnValue();
-        if (ModCommandManager.isBannedFurnaceMixinEnabled()) {
-            // Возвращаем измененное в 2 раза значение
-            cir.setReturnValue((int) (originalCookTime * 0.7));
-
-
+        // Кастим к интерфейсу и проверяем кэш
+        if (((IFurnaceBoostable) blockEntity).friendshield$isVpnAbsent() && ModCommandManager.isBannedFurnaceMixinEnabled()) {
+            cir.setReturnValue((int) (cir.getReturnValue() * 1.3));
         }
-
     }
 
     @Inject(method = "getFuelTime", at = @At("RETURN"), cancellable = true)
     private void onGetFuelTime(FuelRegistry fuelRegistry, ItemStack stack, CallbackInfoReturnable<Integer> cir) {
-        int originalFuelTime = cir.getReturnValue();
-
-        // Проверяем, что предмет вообще является топливом (чтобы не умножать 0)
-        if (originalFuelTime > 0 && ModCommandManager.isBannedFurnaceMixinEnabled()) {
-            cir.setReturnValue((int) (originalFuelTime * 0.7));
+        // Здесь используем this, так как метод не статический
+        if (cir.getReturnValue() > 0 && ((IFurnaceBoostable) this).friendshield$isVpnAbsent() && ModCommandManager.isBannedFurnaceMixinEnabled()) {
+            cir.setReturnValue((int) (cir.getReturnValue() * 1.3));
         }
     }
 }

@@ -3,6 +3,7 @@ package net._zander46_.friendshield.mixin;
 
 import net._zander46_.friendshield.ModCommandManager;
 import net._zander46_.friendshield.misc.EnderChestDelayManager;
+import net._zander46_.friendshield.misc.VpnHelper;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.EnderChestBlock;
 import net.minecraft.entity.player.PlayerEntity;
@@ -25,6 +26,9 @@ public class EnderChestBlockMixin {
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
     private void onUseEnderChest(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
         if (!world.isClient() && player instanceof ServerPlayerEntity serverPlayer && ModCommandManager.isBannedEchestMixinEnabled()) {
+
+            if(VpnHelper.isVpnNearby(world, pos)){return;}
+
             // Чтобы триггерилось только один раз (от основной руки)
             if (!EnderChestDelayManager.isWaiting(serverPlayer)) {
                 EnderChestDelayManager.startDelay(serverPlayer, pos);
