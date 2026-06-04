@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import net._zander46_.friendshield.block.ModBlocks;
 import net._zander46_.friendshield.block.entity.ModBlockEntities;
 import net._zander46_.friendshield.effect.ModEffects;
+import net._zander46_.friendshield.entity.ModEntities;
+import net._zander46_.friendshield.entity.custom.RknChanEntity;
 import net._zander46_.friendshield.item.ModItems;
 import net._zander46_.friendshield.item.PaintedAppleRecipe;
 import net._zander46_.friendshield.misc.EnderChestDelayManager;
@@ -13,6 +15,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.recipe.RecipeSerializer;
 import net.minecraft.recipe.SpecialCraftingRecipe;
 import net.minecraft.registry.Registries;
@@ -140,5 +143,7 @@ public class FriendShield implements ModInitializer {
 				EnderChestDelayManager.playerTick(player);
 			}
 		});
+
+		FabricDefaultAttributeRegistry.register(ModEntities.RKN_CHAN, RknChanEntity.createAttributes());
 	}
 }
