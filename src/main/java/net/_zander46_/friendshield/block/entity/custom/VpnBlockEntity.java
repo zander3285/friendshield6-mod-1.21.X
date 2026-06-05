@@ -50,4 +50,5 @@ public class VpnBlockEntity extends BlockEntity  {
             }
         }
     }
+
 }

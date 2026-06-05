@@ -23,6 +23,8 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
 import net.minecraft.util.math.Box;
@@ -83,7 +85,8 @@ public class RknChanEntity extends HostileEntity{
                 .add(EntityAttributes.MAX_HEALTH, 1024)
                 .add(EntityAttributes.MOVEMENT_SPEED, 0.7)
                 .add(EntityAttributes.ATTACK_DAMAGE, 20)
-                .add(EntityAttributes.KNOCKBACK_RESISTANCE, 0.9);
+                .add(EntityAttributes.KNOCKBACK_RESISTANCE, 0.9)
+                .add(EntityAttributes.ARMOR, 15);
     }
     public int getAttackState() {
         return this.dataTracker.get(ATTACK_STATE);
@@ -184,6 +187,7 @@ public class RknChanEntity extends HostileEntity{
                     if (target != null && this.distanceTo(target) < 3.0f) {
                         this.tryAttack((ServerWorld) this.getEntityWorld(), target);
                     }
+                    this.getEntityWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.HOSTILE, 1.0f, 0.8f);
                 }
                 if (attackTicks >= 50) this.setAttackState(0);
                 break;
@@ -202,6 +206,7 @@ public class RknChanEntity extends HostileEntity{
                         // Форсируем обновление на клиенте (исправленное написание)
                         e.velocityDirty = true;
                     }
+                    this.getEntityWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, SoundCategory.HOSTILE, 1.0f, 1.0f);
                 }
                 if (attackTicks >= 60) this.setAttackState(0);
                 break;
@@ -221,7 +226,18 @@ public class RknChanEntity extends HostileEntity{
                         e.setVelocity(bounceDir.x, 0.5, bounceDir.z);
 
                         e.velocityDirty = true;
+
                     }
+                    this.getEntityWorld().playSound(
+                            null,
+                            this.getX(),
+                            this.getY(),
+                            this.getZ(),
+                            SoundEvents.ENTITY_IRON_GOLEM_ATTACK, // Тяжелый металлический удар
+                            SoundCategory.HOSTILE,
+                            1.2f,
+                            0.5f // Очень низкий питч, чтобы звучало "массивно"
+                    );
                 }
                 if (attackTicks >= 51) this.setAttackState(0);
                 break;
@@ -234,7 +250,15 @@ public class RknChanEntity extends HostileEntity{
                             double x = this.getX() + Math.cos(angle) * 4.0;
                             double z = this.getZ() + Math.sin(angle) * 4.0;
                             double y = this.getY() + 6.0;
-
+                            this.getEntityWorld().playSound(
+                                    null,
+                                    this.getX(),
+                                    this.getY(),
+                                    this.getZ(),
+                                    SoundEvents.ENTITY_EVOKER_CAST_SPELL,
+                                    SoundCategory.HOSTILE,
+                                    1.0f, 1.0f // Немного ниже тон, чтобы звучало "тяжелее"
+                            );
                             PhantomEntity phantom = EntityType.PHANTOM.create(serverWorld, SpawnReason.MOB_SUMMONED);
                             if (phantom != null) {
                                 phantom.refreshPositionAndAngles(x, y, z, 0, 0);
@@ -245,27 +269,6 @@ public class RknChanEntity extends HostileEntity{
                     }
                 }
                 if (attackTicks >= 110) this.setAttackState(0);
-                break;
-            case 5:
-                if (attackTicks == 1) {
-                    List<LivingEntity> entities = this.getEntityWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(6.0), e -> e != this);
-                    for (LivingEntity e : entities) {
-                        Vec3d pos = e.getEntityPos();
-
-                        // Рассчитываем направление от босса к цели
-                        Vec3d bounceDir = e.getEntityPos().subtract(this.getEntityPos()).normalize().multiply(4.0);
-
-                        // Наносим урон ПЕРЕД импульсом
-                        e.damage((ServerWorld) this.getEntityWorld(),this.getDamageSources().mobAttack(this), 20.0f);
-
-                        // Устанавливаем скорость.
-                        // Добавляем 0.5 к Y, чтобы "оторвать" игрока от земли и убрать трение
-                        e.setVelocity(bounceDir.x, 0.5, bounceDir.z);
-
-                        e.velocityDirty = true;
-                    }
-                }
-                if (attackTicks >= 51) this.setAttackState(0);
                 break;
         }
     }
@@ -298,6 +301,16 @@ public class RknChanEntity extends HostileEntity{
                 // Принудительно устанавливаем камеру
                 player.networkHandler.requestTeleport(snap.x(), snap.y(), snap.z(), snap.yaw(), snap.pitch());
                 player.velocityDirty = true;
+                this.getEntityWorld().playSound(
+                        null,
+                        player.getX(),
+                        player.getY(),
+                        player.getZ(),
+                        SoundEvents.ENTITY_SHULKER_TELEPORT,
+                        SoundCategory.HOSTILE,
+                        1.0f, // Громкость
+                        2.0f  // Питч 2.0 сделает звук очень быстрым и "писклявым", что имитирует цифровой сбой
+                );
             }
         }
         this.lagSnapshots.clear();
@@ -321,8 +334,18 @@ public class RknChanEntity extends HostileEntity{
                 // Меняем их местами
                 inv.setStack(selectedSlot, randomItem);
                 inv.setStack(randomSlot, currentItem);
+
             }
         }
+        this.getEntityWorld().playSound(
+                null,
+                this.getX(),
+                this.getY(),
+                this.getZ(),
+                SoundEvents.ENTITY_PLAYER_TELEPORT,
+                SoundCategory.HOSTILE,
+                1.0f, 1.0f
+        );
     }
 
     @Override

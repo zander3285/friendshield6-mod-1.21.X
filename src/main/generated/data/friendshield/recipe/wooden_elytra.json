@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:birch_log",
+    "F": "minecraft:feather",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "FBF",
+    "BSB",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "friendshield:wooden_elytra"
+  }
+}
