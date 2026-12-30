@@ -148,7 +148,17 @@
 							]
 						}
 					]
-				},
+				}
+			]
+		},
+		{
+			"part": "head",
+			"id": "head",
+			"invertAxis": "xy",
+			"translate": [0.5, -3.75, 8],
+			"texture": "textures/entity/phantom.png",
+			"textureSize": [64, 64],
+			"submodels": [
 				{
 					"id": "propeller",
 					"invertAxis": "xy",
@@ -168,13 +178,7 @@
 						{"coordinates": [-1, -1, -1, 2, 2, 2], "textureOffset": [20, 38]}
 					]
 				}
-			]
-		},
-		{
-			"part": "head",
-			"id": "head",
-			"invertAxis": "xy",
-			"translate": [0.5, -3.75, 8],
+			],
 			"animations": [
 				{
 					"rotate.rz": "time*1.5"

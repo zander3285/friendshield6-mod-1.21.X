@@ -14,13 +14,26 @@ import net._zander46_.friendshield.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.recipe.RecipeSerializer;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.network.RegistryByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.recipe.SpecialCraftingRecipe;
+import net.minecraft.recipe.SpecialRecipeSerializer;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -34,10 +47,27 @@ public class FriendShield implements ModInitializer {
 	public static final String MOD_ID = "friendshield";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	public record ElytraRules(boolean restricted) implements CustomPayload {
+		public static final Id<ElytraRules> ID = new Id<>(Identifier.of(MOD_ID, "elytra_rules"));
+		public static final PacketCodec<RegistryByteBuf, ElytraRules> CODEC =
+				PacketCodecs.BOOL.<RegistryByteBuf>cast().xmap(ElytraRules::new, ElytraRules::restricted);
+
+		@Override
+		public Id<ElytraRules> getId() {
+			return ID;
+		}
+
+		private static void send(ServerPlayerEntity player) {
+			if (ServerPlayNetworking.canSend(player, ID)) {
+				ServerPlayNetworking.send(player, new ElytraRules(ModCommandManager.isBannedElytraMixinEnabled()));
+			}
+		}
+	}
+
 	public static final RecipeSerializer<? extends SpecialCraftingRecipe> PAINTED_APPLE_SERIALIZER =
 			Registry.register(Registries.RECIPE_SERIALIZER,
 					Identifier.of(MOD_ID, "crafting_special_painted_apple"),
-					new SpecialCraftingRecipe.SpecialRecipeSerializer<>(PaintedAppleRecipe::new)
+					new SpecialRecipeSerializer<>(PaintedAppleRecipe::new)
 			);
 
 	@Override
@@ -47,15 +77,22 @@ public class FriendShield implements ModInitializer {
 		ModBlocks.registerModBlocks();
 		ModBlockEntities.registerBlockEntites();
 		ModEffects.registerEffects();
-		//ModVillagers.registerVillagers();
+		PayloadTypeRegistry.playS2C().register(ElytraRules.ID, ElytraRules.CODEC);
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> ElytraRules.send(handler.player));
 
-
+		EntityElytraEvents.ALLOW.register(entity -> {
+			if (!(entity instanceof PlayerEntity) || !ModCommandManager.isElytraRestricted(entity.getWorld().isClient)) {
+				return true;
+			}
+			ItemStack chest = entity.getEquippedStack(EquipmentSlot.CHEST);
+			boolean hasVpn = entity.hasStatusEffect(ModEffects.VPN);
+			return !(chest.isOf(Items.ELYTRA) && !hasVpn || chest.isOf(ModItems.WOODEN_ELYTRA) && hasVpn);
+		});
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 
 			dispatcher.register(literal("friendshield_mixins")
-					// Проверка прав (1.21.11 Yarn): только для Гейм-мастеров/Админов
-					.requires(source -> CommandManager.GAMEMASTERS_CHECK.allows(source.getPermissions()))
+					.requires(source -> source.hasPermissionLevel(2))
 
 					// ВЕТКА 1: Фантомы
 					.then(literal("exploding_phantoms")
@@ -83,6 +120,7 @@ public class FriendShield implements ModInitializer {
 									.executes(context -> {
 										boolean value = BoolArgumentType.getBool(context, "enabled");
 										ModCommandManager.setBannedElytraMixin(value);
+										context.getSource().getServer().getPlayerManager().getPlayerList().forEach(ElytraRules::send);
 
 										String status = value ? "§aВКЛЮЧЕН" : "§cВЫКЛЮЧЕН";
 										context.getSource().sendFeedback(() ->

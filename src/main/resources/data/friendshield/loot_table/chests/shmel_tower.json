@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:copper_pickaxe"
+          "name": "minecraft:stone_pickaxe"
         }
       ],
       "rolls": {
@@ -151,7 +151,7 @@
               "function": "minecraft:set_count"
             }
           ],
-          "name": "minecraft:copper_bars",
+          "name": "minecraft:iron_bars",
           "weight": 3
         },
         {

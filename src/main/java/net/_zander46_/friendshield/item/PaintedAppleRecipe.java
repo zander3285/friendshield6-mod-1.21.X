@@ -24,7 +24,7 @@ public class PaintedAppleRecipe extends SpecialCraftingRecipe {
         if (input.getWidth() != 3 || input.getHeight() != 3) return false;
         if (!input.getStackInSlot(4).isOf(Items.APPLE)) return false;
 
-        for (int i = 0; i < input.size(); i++) {
+        for (int i = 0; i < input.getSize(); i++) {
             if (i == 4) continue;
             if (!input.getStackInSlot(i).isOf(Items.GOLD_INGOT)) return false;
         }
@@ -39,6 +39,11 @@ public class PaintedAppleRecipe extends SpecialCraftingRecipe {
 
         // Если VPN НЕТ -> разрешаем
         return true;
+    }
+
+    @Override
+    public boolean fits(int width, int height) {
+        return width >= 3 && height >= 3;
     }
 
     // Что выдавать в качестве результата

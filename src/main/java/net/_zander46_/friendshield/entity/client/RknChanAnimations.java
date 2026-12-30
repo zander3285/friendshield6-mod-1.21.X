@@ -1,12 +1,12 @@
 package net._zander46_.friendshield.entity.client;
 
-import net.minecraft.client.render.entity.animation.AnimationDefinition;
+import net.minecraft.client.render.entity.animation.Animation;
 import net.minecraft.client.render.entity.animation.AnimationHelper;
 import net.minecraft.client.render.entity.animation.Keyframe;
 import net.minecraft.client.render.entity.animation.Transformation;
 
 public class RknChanAnimations {
-    public static final AnimationDefinition IDLE = AnimationDefinition.Builder.create(4.0F).looping()
+    public static final Animation IDLE = Animation.Builder.create(4.0F).looping()
             .addBoneAnimation("RightTailOffset", new Transformation(Transformation.Targets.ROTATE,
                     new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F),
                             Transformation.Interpolations.CUBIC),
@@ -79,7 +79,7 @@ public class RknChanAnimations {
                     new Keyframe(4.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
             ))
             .build();
-        public static final AnimationDefinition WALKING = AnimationDefinition.Builder.create(1.0F).looping()
+        public static final Animation WALKING = Animation.Builder.create(1.0F).looping()
                 .addBoneAnimation("Head", new Transformation(Transformation.Targets.ROTATE,
                         new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.25F, AnimationHelper.createRotationalVector(0.0F, 0.0F, -10.0F), Transformation.Interpolations.CUBIC),
@@ -87,7 +87,7 @@ public class RknChanAnimations {
                         new Keyframe(0.75F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 10.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("Head", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("Head", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.25F, AnimationHelper.createTranslationalVector(0.0F, 1.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -120,7 +120,7 @@ public class RknChanAnimations {
                         new Keyframe(0.75F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 7.5F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("Body", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("Body", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.25F, AnimationHelper.createTranslationalVector(0.0F, 1.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -134,7 +134,7 @@ public class RknChanAnimations {
                         new Keyframe(0.75F, AnimationHelper.createRotationalVector(-22.1656F, 4.2085F, 9.0794F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("LeftArm", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("LeftArm", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.25F, AnimationHelper.createTranslationalVector(0.0F, 1.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -148,7 +148,7 @@ public class RknChanAnimations {
                         new Keyframe(0.75F, AnimationHelper.createRotationalVector(14.2262F, 20.9248F, -4.9453F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("RightArm", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("RightArm", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.25F, AnimationHelper.createTranslationalVector(0.0F, 1.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -171,7 +171,7 @@ public class RknChanAnimations {
                 ))
                 .build();
 
-        public static final AnimationDefinition ATTACK = AnimationDefinition.Builder.create(2.5F)
+        public static final Animation ATTACK = Animation.Builder.create(2.5F)
                 .addBoneAnimation("Head", new Transformation(Transformation.Targets.ROTATE,
                         new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.9583F, AnimationHelper.createRotationalVector(-30.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -216,13 +216,13 @@ public class RknChanAnimations {
                         new Keyframe(2.0F, AnimationHelper.createRotationalVector(-230.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(2.5F, AnimationHelper.createRotationalVector(-360.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(2.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
                 .build();
 
-        public static final AnimationDefinition SLAM = AnimationDefinition.Builder.create(3.0F)
+        public static final Animation SLAM = Animation.Builder.create(3.0F)
                 .addBoneAnimation("Head", new Transformation(Transformation.Targets.ROTATE,
                         new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(-15.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -232,7 +232,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(65.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("Head", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("Head", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 6.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, -2.0F), Transformation.Interpolations.CUBIC),
@@ -292,7 +292,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(45.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("Body", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("Body", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 6.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, -3.0F), Transformation.Interpolations.CUBIC),
@@ -310,7 +310,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(-46.1169F, 29.0346F, -4.3163F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("LeftArm", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("LeftArm", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 4.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, -2.0F), Transformation.Interpolations.CUBIC),
@@ -328,7 +328,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(-49.074F, -31.2215F, 2.0714F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("RightArm", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("RightArm", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 4.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, -2.0F), Transformation.Interpolations.CUBIC),
@@ -346,7 +346,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(-16.6855F, -18.8894F, -47.2049F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("LeftLeg", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("LeftLeg", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 2.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, 2.0F), Transformation.Interpolations.CUBIC),
@@ -364,7 +364,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(-20.997F, 18.177F, 39.1038F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("RightLeg", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("RightLeg", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 2.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.125F, AnimationHelper.createTranslationalVector(0.0F, 2.0F, 2.0F), Transformation.Interpolations.CUBIC),
@@ -382,7 +382,7 @@ public class RknChanAnimations {
                         new Keyframe(2.75F, AnimationHelper.createRotationalVector(132.4588F, 24.7573F, 13.3202F), Transformation.Interpolations.CUBIC),
                         new Keyframe(3.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.25F, AnimationHelper.createTranslationalVector(1.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.375F, AnimationHelper.createTranslationalVector(1.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -391,7 +391,7 @@ public class RknChanAnimations {
                 ))
                 .build();
 
-        public static final AnimationDefinition SPIN = AnimationDefinition.Builder.create(2.5417F)
+        public static final Animation SPIN = Animation.Builder.create(2.5417F)
                 .addBoneAnimation("root", new Transformation(Transformation.Targets.ROTATE,
                         new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.LINEAR),
                         new Keyframe(0.5F, AnimationHelper.createRotationalVector(-15.0F, 0.0F, 0.0F), Transformation.Interpolations.LINEAR),
@@ -448,7 +448,7 @@ public class RknChanAnimations {
                         new Keyframe(0.5F, AnimationHelper.createRotationalVector(-12.6102F, 82.2459F, -131.0004F), Transformation.Interpolations.CUBIC),
                         new Keyframe(2.5F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(0.5F, AnimationHelper.createTranslationalVector(1.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(2.5F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC)
@@ -465,7 +465,7 @@ public class RknChanAnimations {
                 ))
                 .build();
 
-        public static final AnimationDefinition SUMMON = AnimationDefinition.Builder.create(5.5F)
+        public static final Animation SUMMON = Animation.Builder.create(5.5F)
                 .addBoneAnimation("Head", new Transformation(Transformation.Targets.ROTATE,
                         new Keyframe(0.0F, AnimationHelper.createRotationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createRotationalVector(-60.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
@@ -522,7 +522,7 @@ public class RknChanAnimations {
                         new Keyframe(4.75F, AnimationHelper.createRotationalVector(137.5F, -630.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(5.5F, AnimationHelper.createRotationalVector(0.0F, -720.0F, 0.0F), Transformation.Interpolations.CUBIC)
                 ))
-                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.MOVE_ORIGIN,
+                .addBoneAnimation("BanHammer", new Transformation(Transformation.Targets.TRANSLATE,
                         new Keyframe(0.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.0F, AnimationHelper.createTranslationalVector(0.0F, 0.0F, 0.0F), Transformation.Interpolations.CUBIC),
                         new Keyframe(1.5F, AnimationHelper.createTranslationalVector(0.0F, -12.0F, 0.0F), Transformation.Interpolations.CUBIC),

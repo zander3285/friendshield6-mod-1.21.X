@@ -7,7 +7,6 @@ import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.client.sound.Sound;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.network.packet.s2c.play.ParticleS2CPacket;
@@ -26,7 +25,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class VpnBlock extends BlockWithEntity implements BlockEntityProvider {
     public static final EnumProperty<Direction> FACING = HorizontalFacingBlock.FACING;
@@ -72,7 +71,7 @@ public class VpnBlock extends BlockWithEntity implements BlockEntityProvider {
 
         @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-        if(world.isClient()) return null;
+        if(world.isClient) return null;
 
         return validateTicker(type, ModBlockEntities.VPN_BE,
                 (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));
@@ -82,7 +81,7 @@ public class VpnBlock extends BlockWithEntity implements BlockEntityProvider {
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
 
         // Проверяем, что мы на сервере и игрок является ServerPlayerEntity
-        if (!world.isClient() && player instanceof ServerPlayerEntity serverPlayer) {
+        if (!world.isClient && player instanceof ServerPlayerEntity serverPlayer) {
 
             double radius = 25.0;
 
@@ -130,7 +129,6 @@ public class VpnBlock extends BlockWithEntity implements BlockEntityProvider {
         ParticleS2CPacket packet = new ParticleS2CPacket(
                 ParticleTypes.END_ROD,
                 true, // forceSpawn: игнорирует стандартные лимиты расстояния
-                true, // important: минимизирует шанс того, что частица будет отброшена клиентом при лагах
                 x, y, z,
                 0f, 0f, 0f, // Отклонения (deltaX, deltaY, deltaZ)
                 0f,         // Скорость

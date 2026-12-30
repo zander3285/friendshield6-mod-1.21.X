@@ -1,8 +1,10 @@
 # FriendShield
 
-## Setup
+## Minecraft 1.21.1
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+FriendShield runs on Minecraft 1.21.1 with Java 21, Fabric Loader 0.19.2 or later, and Fabric API for 1.21.1. Install it on both the client and the server for multiplayer.
+
+Run `gradlew.bat build` on Windows or `./gradlew build` on Linux/macOS. The mod JAR is written to `build/libs`.
 
 ## License
 

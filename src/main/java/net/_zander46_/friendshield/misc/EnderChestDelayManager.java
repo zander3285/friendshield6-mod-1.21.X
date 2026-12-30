@@ -74,7 +74,7 @@ public class EnderChestDelayManager {
     private static void openEnderChest(ServerPlayerEntity player, BlockPos pos) {
         // Получаем инвентарь эндер-сундука самого игрока
         EnderChestInventory enderChestInv = player.getEnderChestInventory();
-        ServerWorld serverWorld = player.getEntityWorld();
+        ServerWorld serverWorld = player.getServerWorld();
         Text CONTAINER_NAME = Text.translatable("container.enderchest");
 
         // Вручную создаем фабрику экрана, передавая туда инвентарь (3 строки, т.е. GENERIC_9X3)
@@ -88,7 +88,7 @@ public class EnderChestDelayManager {
                 )
         );
         player.incrementStat(Stats.OPEN_ENDERCHEST);
-        PiglinBrain.onGuardedBlockInteracted(serverWorld, player, true);
+        PiglinBrain.onGuardedBlockInteracted(player, true);
 
         player.incrementStat(Stats.OPEN_ENDERCHEST);
     }
@@ -96,7 +96,7 @@ public class EnderChestDelayManager {
     private static void playNoteSound(ServerPlayerEntity player, float pitch) {
         // Проигрываем звук лично игроку в категории RECORDS или BLOCKS
         // SoundEvents.BLOCK_NOTE_BLOCK_HARP — классический инструмент нотного блока
-        player.getEntityWorld().playSound(
+        player.getWorld().playSound(
                 null,                           // null означает, что звук услышат все вокруг (или только этот игрок, если слать пакет)
                 player.getX(), player.getY(), player.getZ(), // Координаты источника звука (у головы игрока)
                 SoundEvents.BLOCK_NOTE_BLOCK_HARP.value(), // Получаем сам звук

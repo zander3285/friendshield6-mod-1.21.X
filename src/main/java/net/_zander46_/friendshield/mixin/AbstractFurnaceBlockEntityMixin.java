@@ -5,7 +5,6 @@ import net._zander46_.friendshield.misc.IFurnaceBoostable;
 import net._zander46_.friendshield.misc.VpnHelper;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,8 +28,8 @@ public abstract class AbstractFurnaceBlockEntityMixin implements IFurnaceBoostab
 
     // Внедряемся в тики печки
     @Inject(method = "tick", at = @At("HEAD"))
-    private static void onTick(ServerWorld world, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity, CallbackInfo ci) {
-        if (world.isClient()) return; // Только на сервере
+    private static void onTick(World world, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity, CallbackInfo ci) {
+        if (world.isClient) return; // Только на сервере
 
         // Кастим текущую печку к нашему интерфейсу
         IFurnaceBoostable boostable = (IFurnaceBoostable) blockEntity;

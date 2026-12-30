@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.11",
+	"format_version": "1.21.1",
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
@@ -87,7 +87,7 @@
 		{
 			"from": [3, 13, 3],
 			"to": [5, 27, 5],
-			"rotation": {"x": -12.5, "y": 0, "z": 12.5, "origin": [3, 18, 3]},
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [3, 18, 3]},
 			"faces": {
 				"north": {"uv": [7, 8, 7.5, 11.5], "texture": "#0"},
 				"east": {"uv": [8, 7, 8.5, 10.5], "texture": "#0"},
@@ -100,7 +100,7 @@
 		{
 			"from": [3, 13, 11],
 			"to": [5, 27, 13],
-			"rotation": {"x": 12.5, "y": 0, "z": 12.5, "origin": [3, 18, 11]},
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [3, 18, 11]},
 			"faces": {
 				"north": {"uv": [9, 7, 9.5, 10.5], "texture": "#0"},
 				"east": {"uv": [9.5, 7, 10, 10.5], "texture": "#0"},
@@ -113,7 +113,7 @@
 		{
 			"from": [11, 13, 11],
 			"to": [13, 27, 13],
-			"rotation": {"x": 12.5, "y": 0, "z": -12.5, "origin": [11, 18, 11]},
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [11, 18, 11]},
 			"faces": {
 				"north": {"uv": [8, 10.5, 8.5, 14], "texture": "#0"},
 				"east": {"uv": [8.5, 10.5, 9, 14], "texture": "#0"},
@@ -126,7 +126,7 @@
 		{
 			"from": [11, 13, 3],
 			"to": [13, 27, 5],
-			"rotation": {"x": -12.5, "y": 0, "z": -12.5, "origin": [11, 18, 3]},
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [11, 18, 3]},
 			"faces": {
 				"north": {"uv": [10, 10.5, 10.5, 14], "texture": "#0"},
 				"east": {"uv": [10.5, 10.5, 11, 14], "texture": "#0"},

@@ -21,13 +21,14 @@ public abstract class MobEntityMixin extends LivingEntity {
     }
 
     @Inject(method = "tryAttack", at = @At("RETURN"))
-    private void explodeOnPhantomAttack(ServerWorld world, Entity target, CallbackInfoReturnable<Boolean> cir) {
+    private void explodeOnPhantomAttack(Entity target, CallbackInfoReturnable<Boolean> cir) {
         // Проверяем: 1. Успешна ли атака? 2. Является ли атакующий фантомом?
         if (!ModCommandManager.isExplodingPhantomsMixinEnabled()) {
             return; // Просто выходим, оригинальный код Minecraft продолжит работу
         }
 
-        if (cir.getReturnValue() && (Object) this instanceof PhantomEntity phantom) {
+        if (cir.getReturnValue() && (Object) this instanceof PhantomEntity phantom
+                && phantom.getWorld() instanceof ServerWorld world) {
 
             // Создаем взрыв
             // 3.0f - это сила взрыва обычного крипера
@@ -40,7 +41,7 @@ public abstract class MobEntityMixin extends LivingEntity {
                     World.ExplosionSourceType.MOB
             );
 
-            phantom.kill(world);
+            phantom.kill();
 
             // Если ты хочешь, чтобы фантом исчезал после взрыва (как крипер),
             // расскомментируй строку ниже:

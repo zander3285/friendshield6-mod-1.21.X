@@ -3,14 +3,12 @@ package net._zander46_.friendshield.entity.client;
 import net._zander46_.friendshield.FriendShield;
 import net._zander46_.friendshield.entity.custom.RknChanEntity;
 import net.minecraft.client.model.*;
-import net.minecraft.client.render.entity.animation.Animation;
-import net.minecraft.client.render.entity.model.EntityModel;
+import net.minecraft.client.render.entity.model.SinglePartEntityModel;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
-import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 
-public class RknChanModel extends EntityModel<RknChanRenderState> {
+public class RknChanModel extends SinglePartEntityModel<RknChanEntity> {
     public static final EntityModelLayer RKN_CHAN = new EntityModelLayer(Identifier.of(FriendShield.MOD_ID, "rkn_chan"), "main");
 
 
@@ -76,15 +74,7 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
     private final ModelPart RightLeggingPivot;
     private final ModelPart RightBootPivot;
 
-    private final Animation walkingAnimation;
-    private final Animation idlingAnimation;
-    private final Animation attackingAnimation;
-    private final Animation slamingAnimation;
-    private final Animation spiningAnimation;
-    private final Animation summoningAnimation;
-
     public RknChanModel(ModelPart root) {
-        super(root);
         this.root = root.getChild("root");
         this.Head = this.root.getChild("Head");
         this.RightTailMount = this.Head.getChild("RightTailMount");
@@ -147,20 +137,14 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
         this.RightLeggingPivot = this.RightLeg.getChild("RightLeggingPivot");
         this.RightBootPivot = this.RightLeg.getChild("RightBootPivot");
 
-        this.idlingAnimation = RknChanAnimations.IDLE.createAnimation(root);
-        this.walkingAnimation = RknChanAnimations.WALKING.createAnimation(root);
-        this.attackingAnimation = RknChanAnimations.ATTACK.createAnimation(root);
-        this.slamingAnimation = RknChanAnimations.SLAM.createAnimation(root);
-        this.spiningAnimation = RknChanAnimations.SPIN.createAnimation(root);
-        this.summoningAnimation = RknChanAnimations.SUMMON.createAnimation(root);
     }
     public static TexturedModelData getTexturedModelData() {
         ModelData modelData = new ModelData();
         ModelPartData modelPartData = modelData.getRoot();
-        ModelPartData root = modelPartData.addChild("root", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 24.0F, 0.0F));
+        ModelPartData root = modelPartData.addChild("root", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
 
         ModelPartData Head = root.addChild("Head", ModelPartBuilder.create().uv(0, 16).cuboid(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new Dilation(0.0F))
-                .uv(0, 0).cuboid(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new Dilation(0.5F)), ModelTransform.origin(0.0F, -23.0F, 0.0F));
+                .uv(0, 0).cuboid(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new Dilation(0.5F)), ModelTransform.pivot(0.0F, -23.0F, 0.0F));
 
         ModelPartData RightTailMount = Head.addChild("RightTailMount", ModelPartBuilder.create().uv(56, 10).cuboid(-1.0F, -1.0F, -2.0F, 3.0F, 3.0F, 3.0F, new Dilation(0.0F))
                 .uv(45, 0).cuboid(-2.0F, -0.5F, -1.5F, 1.0F, 2.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(-4.0F, -8.0F, 2.0F, 0.0F, 0.1745F, 0.0F));
@@ -196,15 +180,15 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
         ModelPartData LeftTail3 = LeftTail2.addChild("LeftTail3", ModelPartBuilder.create().uv(50, 0).mirrored().cuboid(-1.5F, 0.0F, -2.0F, 3.0F, 6.0F, 4.0F, new Dilation(0.1F)).mirrored(false)
                 .uv(74, 18).mirrored().cuboid(-1.5F, 0.0F, -2.0F, 3.0F, 6.0F, 4.0F, new Dilation(0.35F)).mirrored(false), ModelTransform.of(0.0F, 11.0F, 0.0F, 0.0F, 0.0F, 0.0873F));
 
-        ModelPartData LeftSpyglassPivot = Head.addChild("LeftSpyglassPivot", ModelPartBuilder.create(), ModelTransform.origin(2.0F, -4.0F, -4.0F));
+        ModelPartData LeftSpyglassPivot = Head.addChild("LeftSpyglassPivot", ModelPartBuilder.create(), ModelTransform.pivot(2.0F, -4.0F, -4.0F));
 
-        ModelPartData RightSpyglassPivot = Head.addChild("RightSpyglassPivot", ModelPartBuilder.create(), ModelTransform.origin(-2.0F, -4.0F, -4.0F));
+        ModelPartData RightSpyglassPivot = Head.addChild("RightSpyglassPivot", ModelPartBuilder.create(), ModelTransform.pivot(-2.0F, -4.0F, -4.0F));
 
-        ModelPartData HelmetItemPivot = Head.addChild("HelmetItemPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData HelmetItemPivot = Head.addChild("HelmetItemPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData HelmetPivot = Head.addChild("HelmetPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData HelmetPivot = Head.addChild("HelmetPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData Hair = Head.addChild("Hair", ModelPartBuilder.create(), ModelTransform.origin(0.0F, -8.0F, -4.5F));
+        ModelPartData Hair = Head.addChild("Hair", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, -8.0F, -4.5F));
 
         ModelPartData cube_r3 = Hair.addChild("cube_r3", ModelPartBuilder.create().uv(20, 59).mirrored().cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 7.0F, 2.0F, new Dilation(0.25F)).mirrored(false), ModelTransform.of(3.0F, 2.0F, 1.5F, -0.0436F, 0.0F, -0.0873F));
 
@@ -213,17 +197,17 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
         ModelPartData cube_r5 = Hair.addChild("cube_r5", ModelPartBuilder.create().uv(59, 28).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 4.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 1.0F, 1.0F, 0.0F, 0.0F, -0.1745F));
 
         ModelPartData Eyelid = Head.addChild("Eyelid", ModelPartBuilder.create().uv(1, 1).cuboid(-3.0F, -7.0F, -7.9F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F))
-                .uv(30, 41).cuboid(1.0F, -7.0F, -7.9F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 1.0F, 4.0F));
+                .uv(30, 41).cuboid(1.0F, -7.0F, -7.9F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 1.0F, 4.0F));
 
         ModelPartData Eyebrows = Eyelid.addChild("Eyebrows", ModelPartBuilder.create().uv(0, 6).cuboid(-3.0F, -0.5F, -0.25F, 2.0F, 1.0F, 1.0F, new Dilation(0.0F))
-                .uv(0, 6).cuboid(1.0F, -0.5F, -0.25F, 2.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, -4.5F, -8.0F));
+                .uv(0, 6).cuboid(1.0F, -0.5F, -0.25F, 2.0F, 1.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, -4.5F, -8.0F));
 
         ModelPartData Eyes = Head.addChild("Eyes", ModelPartBuilder.create().uv(24, 0).cuboid(-2.0F, -4.0F, -3.975F, 1.0F, 2.0F, 1.0F, new Dilation(0.0F))
                 .uv(24, 0).cuboid(1.0F, -4.0F, -3.975F, 1.0F, 2.0F, 1.0F, new Dilation(0.0F))
-                .uv(50, 51).cuboid(-4.0F, -5.0F, -3.95F, 8.0F, 4.0F, 0.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 1.0F, 0.0F));
+                .uv(50, 51).cuboid(-4.0F, -5.0F, -3.95F, 8.0F, 4.0F, 0.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 1.0F, 0.0F));
 
         ModelPartData Body = root.addChild("Body", ModelPartBuilder.create().uv(0, 32).cuboid(-3.5F, 1.0F, -2.0F, 7.0F, 9.0F, 4.0F, new Dilation(0.0F))
-                .uv(28, 28).cuboid(-3.5F, 1.0F, -2.0F, 7.0F, 9.0F, 4.0F, new Dilation(0.25F)), ModelTransform.origin(0.0F, -24.0F, 0.0F));
+                .uv(28, 28).cuboid(-3.5F, 1.0F, -2.0F, 7.0F, 9.0F, 4.0F, new Dilation(0.25F)), ModelTransform.pivot(0.0F, -24.0F, 0.0F));
 
         ModelPartData cube_r6 = Body.addChild("cube_r6", ModelPartBuilder.create().uv(60, 0).cuboid(-2.5F, 0.0F, 0.0F, 5.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.of(0.0F, 2.0F, -2.0F, -0.3054F, 0.0F, 0.0F));
 
@@ -235,21 +219,21 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
 
         ModelPartData cube_r10 = Body.addChild("cube_r10", ModelPartBuilder.create().uv(50, 43).mirrored().cuboid(-2.0F, -1.5F, -2.0F, 3.0F, 4.0F, 4.0F, new Dilation(0.24F)).mirrored(false), ModelTransform.of(2.5F, 8.0F, 0.0F, 0.0F, 0.0F, -0.4363F));
 
-        ModelPartData LeftParrotPivot = Body.addChild("LeftParrotPivot", ModelPartBuilder.create(), ModelTransform.origin(6.0F, 0.0F, 0.0F));
+        ModelPartData LeftParrotPivot = Body.addChild("LeftParrotPivot", ModelPartBuilder.create(), ModelTransform.pivot(6.0F, 0.0F, 0.0F));
 
-        ModelPartData RightParrotPivot = Body.addChild("RightParrotPivot", ModelPartBuilder.create(), ModelTransform.origin(-6.0F, 0.0F, 0.0F));
+        ModelPartData RightParrotPivot = Body.addChild("RightParrotPivot", ModelPartBuilder.create(), ModelTransform.pivot(-6.0F, 0.0F, 0.0F));
 
-        ModelPartData ChestplatePivot = Body.addChild("ChestplatePivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData ChestplatePivot = Body.addChild("ChestplatePivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData LeftElytra = Body.addChild("LeftElytra", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData LeftElytra = Body.addChild("LeftElytra", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData RightElytra = Body.addChild("RightElytra", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData RightElytra = Body.addChild("RightElytra", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData LeggingsPivot = Body.addChild("LeggingsPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 12.0F, 0.0F));
+        ModelPartData LeggingsPivot = Body.addChild("LeggingsPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 12.0F, 0.0F));
 
-        ModelPartData Skirt = Body.addChild("Skirt", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 10.0F, 0.0F));
+        ModelPartData Skirt = Body.addChild("Skirt", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 10.0F, 0.0F));
 
-        ModelPartData Front = Skirt.addChild("Front", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, -2.0F));
+        ModelPartData Front = Skirt.addChild("Front", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, -2.0F));
 
         ModelPartData FrontCenter = Front.addChild("FrontCenter", ModelPartBuilder.create(), ModelTransform.of(0.0F, 0.0F, 0.0F, -0.4363F, 0.0F, 0.0F));
 
@@ -263,7 +247,7 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
 
         ModelPartData cube_r13 = FrontRight.addChild("cube_r13", ModelPartBuilder.create().uv(24, 20).mirrored().cuboid(-1.5F, -1.5F, -0.5F, 3.0F, 3.0F, 1.0F, new Dilation(0.0F)).mirrored(false), ModelTransform.of(0.5F, 1.5F, 0.5F, 0.0F, 3.1416F, 0.0F));
 
-        ModelPartData Back = Skirt.addChild("Back", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 2.0F));
+        ModelPartData Back = Skirt.addChild("Back", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 2.0F));
 
         ModelPartData BackCenter = Back.addChild("BackCenter", ModelPartBuilder.create().uv(28, 59).cuboid(-2.0F, 0.0F, -1.0F, 4.0F, 4.0F, 1.0F, new Dilation(0.1F)), ModelTransform.of(0.0F, 0.0F, 0.0F, 0.4363F, 0.0F, 0.0F));
 
@@ -277,19 +261,19 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
 
         ModelPartData FrontLeftCorner = Skirt.addChild("FrontLeftCorner", ModelPartBuilder.create(), ModelTransform.of(4.0F, 0.0F, -2.0F, -0.4363F, -0.7854F, 0.0F));
 
-        ModelPartData FrontLeftCornerPivot = FrontLeftCorner.addChild("FrontLeftCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, 0.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData FrontLeftCornerPivot = FrontLeftCorner.addChild("FrontLeftCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, 0.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         ModelPartData BackLeftCorner = Skirt.addChild("BackLeftCorner", ModelPartBuilder.create(), ModelTransform.of(4.0F, 0.0F, 2.0F, 0.4363F, 0.7854F, 0.0F));
 
-        ModelPartData BackLeftCornerPivot = BackLeftCorner.addChild("BackLeftCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData BackLeftCornerPivot = BackLeftCorner.addChild("BackLeftCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         ModelPartData FrontRightCorner = Skirt.addChild("FrontRightCorner", ModelPartBuilder.create(), ModelTransform.of(-4.0F, 0.0F, -2.0F, -0.4363F, 0.7854F, 0.0F));
 
-        ModelPartData FrontRightCornerPivot = FrontRightCorner.addChild("FrontRightCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, 0.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData FrontRightCornerPivot = FrontRightCorner.addChild("FrontRightCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, 0.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         ModelPartData BackRightCorner = Skirt.addChild("BackRightCorner", ModelPartBuilder.create(), ModelTransform.of(-4.0F, 0.0F, 2.0F, 0.4363F, -0.7854F, 0.0F));
 
-        ModelPartData BackRightCornerPivot = BackRightCorner.addChild("BackRightCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData BackRightCornerPivot = BackRightCorner.addChild("BackRightCornerPivot", ModelPartBuilder.create().uv(30, 0).cuboid(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
         ModelPartData Tie = Body.addChild("Tie", ModelPartBuilder.create(), ModelTransform.of(0.0F, 0.0F, -2.0F, -0.0611F, 0.0F, 0.0F));
 
@@ -299,18 +283,18 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
                 .uv(0, 45).cuboid(0.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, new Dilation(0.25F)), ModelTransform.of(3.5F, -21.0F, 0.0F, 0.0F, 0.0F, -0.1745F));
 
         ModelPartData Brand = LeftArm.addChild("Brand", ModelPartBuilder.create().uv(24, 0).cuboid(-1.0F, -1.0F, -2.0F, 1.0F, 1.0F, 4.0F, new Dilation(0.01F))
-                .uv(46, 55).cuboid(-1.0F, -4.0F, -2.0F, 1.0F, 5.0F, 4.0F, new Dilation(0.26F)), ModelTransform.origin(3.0F, 0.0F, 0.0F));
+                .uv(46, 55).cuboid(-1.0F, -4.0F, -2.0F, 1.0F, 5.0F, 4.0F, new Dilation(0.26F)), ModelTransform.pivot(3.0F, 0.0F, 0.0F));
 
-        ModelPartData LeftItemPivot = LeftArm.addChild("LeftItemPivot", ModelPartBuilder.create(), ModelTransform.origin(1.5F, 10.0F, -2.0F));
+        ModelPartData LeftItemPivot = LeftArm.addChild("LeftItemPivot", ModelPartBuilder.create(), ModelTransform.pivot(1.5F, 10.0F, -2.0F));
 
-        ModelPartData LeftShoulderPivot = LeftArm.addChild("LeftShoulderPivot", ModelPartBuilder.create(), ModelTransform.origin(2.0F, -2.0F, 0.0F));
+        ModelPartData LeftShoulderPivot = LeftArm.addChild("LeftShoulderPivot", ModelPartBuilder.create(), ModelTransform.pivot(2.0F, -2.0F, 0.0F));
 
         ModelPartData RightArm = root.addChild("RightArm", ModelPartBuilder.create().uv(46, 13).mirrored().cuboid(-3.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, new Dilation(0.0F)).mirrored(false)
                 .uv(0, 45).mirrored().cuboid(-3.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F, new Dilation(0.25F)).mirrored(false), ModelTransform.of(-3.5F, -21.0F, 0.0F, 0.0F, 0.0F, 0.1745F));
 
-        ModelPartData RightItemPivot = RightArm.addChild("RightItemPivot", ModelPartBuilder.create(), ModelTransform.origin(-1.5F, 10.0F, -2.0F));
+        ModelPartData RightItemPivot = RightArm.addChild("RightItemPivot", ModelPartBuilder.create(), ModelTransform.pivot(-1.5F, 10.0F, -2.0F));
 
-        ModelPartData RightShoulderPivot = RightArm.addChild("RightShoulderPivot", ModelPartBuilder.create(), ModelTransform.origin(-2.0F, -2.0F, 0.0F));
+        ModelPartData RightShoulderPivot = RightArm.addChild("RightShoulderPivot", ModelPartBuilder.create(), ModelTransform.pivot(-2.0F, -2.0F, 0.0F));
 
         ModelPartData BanHammer = RightArm.addChild("BanHammer", ModelPartBuilder.create().uv(48, 90).cuboid(-1.0F, -17.0F, -1.0F, 2.0F, 17.0F, 2.0F, new Dilation(0.0F)), ModelTransform.of(-1.5F, 10.0F, -1.0F, 0.7418F, 0.0F, 0.0F));
 
@@ -323,33 +307,38 @@ public class RknChanModel extends EntityModel<RknChanRenderState> {
         ModelPartData LeftLeg = root.addChild("LeftLeg", ModelPartBuilder.create().uv(34, 41).mirrored().cuboid(-2.0F, -2.0F, -2.0F, 4.0F, 14.0F, 4.0F, new Dilation(0.0F)).mirrored(false)
                 .uv(18, 41).mirrored().cuboid(-2.0F, -2.0F, -2.0F, 4.0F, 14.0F, 4.0F, new Dilation(0.25F)).mirrored(false)
                 .uv(24, 17).mirrored().cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.0F)).mirrored(false)
-                .uv(46, 29).mirrored().cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.25F)).mirrored(false), ModelTransform.origin(2.0F, -12.0F, 0.0F));
+                .uv(46, 29).mirrored().cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.25F)).mirrored(false), ModelTransform.pivot(2.0F, -12.0F, 0.0F));
 
-        ModelPartData LeftLeggingPivot = LeftLeg.addChild("LeftLeggingPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData LeftLeggingPivot = LeftLeg.addChild("LeftLeggingPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData LeftBootPivot = LeftLeg.addChild("LeftBootPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 12.0F, 0.0F));
+        ModelPartData LeftBootPivot = LeftLeg.addChild("LeftBootPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 12.0F, 0.0F));
 
         ModelPartData RightLeg = root.addChild("RightLeg", ModelPartBuilder.create().uv(34, 41).cuboid(-2.0F, -2.0F, -2.0F, 4.0F, 14.0F, 4.0F, new Dilation(0.0F))
                 .uv(18, 41).cuboid(-2.0F, -2.0F, -2.0F, 4.0F, 14.0F, 4.0F, new Dilation(0.25F))
                 .uv(46, 29).cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.25F))
-                .uv(24, 17).cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.0F)), ModelTransform.origin(-2.0F, -12.0F, 0.0F));
+                .uv(24, 17).cuboid(-2.0F, 10.0F, -3.0F, 4.0F, 2.0F, 1.0F, new Dilation(0.0F)), ModelTransform.pivot(-2.0F, -12.0F, 0.0F));
 
-        ModelPartData RightLeggingPivot = RightLeg.addChild("RightLeggingPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 0.0F, 0.0F));
+        ModelPartData RightLeggingPivot = RightLeg.addChild("RightLeggingPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 0.0F, 0.0F));
 
-        ModelPartData RightBootPivot = RightLeg.addChild("RightBootPivot", ModelPartBuilder.create(), ModelTransform.origin(0.0F, 12.0F, 0.0F));
+        ModelPartData RightBootPivot = RightLeg.addChild("RightBootPivot", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 12.0F, 0.0F));
         return TexturedModelData.of(modelData, 128, 128);
     }
     @Override
-    public void setAngles(RknChanRenderState state) {
-        super.setAngles(state);
-        this.setHeadAngles(state.relativeHeadYaw, state.pitch);
+    public ModelPart getPart() {
+        return this.root;
+    }
 
-        this.walkingAnimation.applyWalking(state.limbSwingAnimationProgress, state.limbSwingAmplitude, 2f, 2.5f);
-        this.idlingAnimation.apply(state.idleAnimationState, state.age, 1f);
-        this.attackingAnimation.apply(state.attackingAnimationState, state.age, 1f);
-        this.slamingAnimation.apply(state.slamingAnimationState, state.age, 1f);
-        this.spiningAnimation.apply(state.spiningAnimationState, state.age, 1f);
-        this.summoningAnimation.apply(state.summoningAnimationState, state.age, 1f);
+    @Override
+    public void setAngles(RknChanEntity entity, float limbAngle, float limbDistance, float age, float headYaw, float headPitch) {
+        this.root.traverse().forEach(ModelPart::resetTransform);
+        this.setHeadAngles(headYaw, headPitch);
+
+        this.animateMovement(RknChanAnimations.WALKING, limbAngle, limbDistance, 2f, 2.5f);
+        this.updateAnimation(entity.idleAnimationState, RknChanAnimations.IDLE, age);
+        this.updateAnimation(entity.attackingAnimationState, RknChanAnimations.ATTACK, age);
+        this.updateAnimation(entity.slamingAnimationState, RknChanAnimations.SLAM, age);
+        this.updateAnimation(entity.spiningAnimationState, RknChanAnimations.SPIN, age);
+        this.updateAnimation(entity.summoningAnimationState, RknChanAnimations.SUMMON, age);
     }
 
     private void setHeadAngles(float headYaw, float headPitch) {

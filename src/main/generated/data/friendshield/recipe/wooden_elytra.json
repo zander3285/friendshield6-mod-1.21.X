@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": "minecraft:birch_log",
-    "F": "minecraft:feather",
-    "S": "minecraft:string"
+    "B": {
+      "item": "minecraft:birch_log"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
   },
   "pattern": [
     "FBF",

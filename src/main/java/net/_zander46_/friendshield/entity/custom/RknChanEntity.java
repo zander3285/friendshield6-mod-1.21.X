@@ -25,8 +25,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.storage.ReadView;
-import net.minecraft.storage.WriteView;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -82,11 +80,11 @@ public class RknChanEntity extends HostileEntity{
 
     public static DefaultAttributeContainer.Builder createAttributes() {
         return MobEntity.createMobAttributes()
-                .add(EntityAttributes.MAX_HEALTH, 1024)
-                .add(EntityAttributes.MOVEMENT_SPEED, 0.7)
-                .add(EntityAttributes.ATTACK_DAMAGE, 20)
-                .add(EntityAttributes.KNOCKBACK_RESISTANCE, 0.9)
-                .add(EntityAttributes.ARMOR, 15);
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 1024)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.7)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 20)
+                .add(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE, 0.9)
+                .add(EntityAttributes.GENERIC_ARMOR, 15);
     }
     public int getAttackState() {
         return this.dataTracker.get(ATTACK_STATE);
@@ -134,7 +132,7 @@ public class RknChanEntity extends HostileEntity{
     public void tick() {
         super.tick();
 
-        if (this.getEntityWorld().isClient()) {
+        if (this.getWorld().isClient) {
             this.setupAnimationStates();
         } else {
 
@@ -185,19 +183,19 @@ public class RknChanEntity extends HostileEntity{
                 if (attackTicks == 25) {
                     LivingEntity target = this.getTarget();
                     if (target != null && this.distanceTo(target) < 3.0f) {
-                        this.tryAttack((ServerWorld) this.getEntityWorld(), target);
+                        this.tryAttack(target);
                     }
-                    this.getEntityWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.HOSTILE, 1.0f, 0.8f);
+                    this.getWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.BLOCK_ANVIL_LAND, SoundCategory.HOSTILE, 1.0f, 0.8f);
                 }
                 if (attackTicks >= 50) this.setAttackState(0);
                 break;
 
             case 2: // SLAM (Подкидывание)
                 if (attackTicks == 30) {
-                    List<LivingEntity> entities = this.getEntityWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(5.0), e -> e != this);
+                    List<LivingEntity> entities = this.getWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(5.0), e -> e != this);
                     for (LivingEntity e : entities) {
                         // Сначала наносим урон
-                        e.damage((ServerWorld) this.getEntityWorld(),this.getDamageSources().mobAttack(this),5.0f);
+                        e.damage(this.getDamageSources().mobAttack(this), 5.0f);
 
                         // Устанавливаем вертикальную скорость напрямую
                         // Это игнорирует незеритовую броню
@@ -206,20 +204,20 @@ public class RknChanEntity extends HostileEntity{
                         // Форсируем обновление на клиенте (исправленное написание)
                         e.velocityDirty = true;
                     }
-                    this.getEntityWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, SoundCategory.HOSTILE, 1.0f, 1.0f);
+                    this.getWorld().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.ITEM_MACE_SMASH_GROUND_HEAVY, SoundCategory.HOSTILE, 1.0f, 1.0f);
                 }
                 if (attackTicks >= 60) this.setAttackState(0);
                 break;
 
             case 3: // SPIN (Отталкивание)
                 if (attackTicks == 25) {
-                    List<LivingEntity> entities = this.getEntityWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(6.0), e -> e != this);
+                    List<LivingEntity> entities = this.getWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(6.0), e -> e != this);
                     for (LivingEntity e : entities) {
                         // Рассчитываем направление от босса к цели
-                        Vec3d bounceDir = e.getEntityPos().subtract(this.getEntityPos()).normalize().multiply(4.0);
+                        Vec3d bounceDir = e.getPos().subtract(this.getPos()).normalize().multiply(4.0);
 
                         // Наносим урон ПЕРЕД импульсом
-                        e.damage((ServerWorld) this.getEntityWorld(),this.getDamageSources().mobAttack(this), 20.0f);
+                        e.damage(this.getDamageSources().mobAttack(this), 20.0f);
 
                         // Устанавливаем скорость.
                         // Добавляем 0.5 к Y, чтобы "оторвать" игрока от земли и убрать трение
@@ -228,7 +226,7 @@ public class RknChanEntity extends HostileEntity{
                         e.velocityDirty = true;
 
                     }
-                    this.getEntityWorld().playSound(
+                    this.getWorld().playSound(
                             null,
                             this.getX(),
                             this.getY(),
@@ -244,13 +242,13 @@ public class RknChanEntity extends HostileEntity{
 
             case 4: // SUMMON
                 if (attackTicks == 60) {
-                    if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
+                    if (this.getWorld() instanceof ServerWorld serverWorld) {
                         for (int i = 0; i < 8; i++) {
                             double angle = i * (Math.PI / 4);
                             double x = this.getX() + Math.cos(angle) * 4.0;
                             double z = this.getZ() + Math.sin(angle) * 4.0;
                             double y = this.getY() + 6.0;
-                            this.getEntityWorld().playSound(
+                            this.getWorld().playSound(
                                     null,
                                     this.getX(),
                                     this.getY(),
@@ -259,7 +257,7 @@ public class RknChanEntity extends HostileEntity{
                                     SoundCategory.HOSTILE,
                                     1.0f, 1.0f // Немного ниже тон, чтобы звучало "тяжелее"
                             );
-                            PhantomEntity phantom = EntityType.PHANTOM.create(serverWorld, SpawnReason.MOB_SUMMONED);
+                            PhantomEntity phantom = EntityType.PHANTOM.create(serverWorld);
                             if (phantom != null) {
                                 phantom.refreshPositionAndAngles(x, y, z, 0, 0);
                                 if (this.getTarget() != null) phantom.setTarget(this.getTarget());
@@ -275,7 +273,7 @@ public class RknChanEntity extends HostileEntity{
 
     private void startLagAttack() {
         this.lagSnapshots.clear();
-        List<ServerPlayerEntity> players = this.getEntityWorld().getEntitiesByClass(ServerPlayerEntity.class, this.getBoundingBox().expand(30.0), p -> p.isAlive() && !p.isCreative());
+        List<ServerPlayerEntity> players = this.getWorld().getEntitiesByClass(ServerPlayerEntity.class, this.getBoundingBox().expand(30.0), p -> p.isAlive() && !p.isCreative());
 
         for (ServerPlayerEntity player : players) {
             this.lagSnapshots.put(
@@ -288,7 +286,7 @@ public class RknChanEntity extends HostileEntity{
     }
 
     private void executeLagTeleport() {
-        ServerWorld serverWorld = (ServerWorld) this.getEntityWorld();
+        ServerWorld serverWorld = (ServerWorld) this.getWorld();
 
         for (Map.Entry<UUID, PlayerSnapshot> entry : this.lagSnapshots.entrySet()) {
             ServerPlayerEntity player = (ServerPlayerEntity) serverWorld.getPlayerByUuid(entry.getKey());
@@ -301,7 +299,7 @@ public class RknChanEntity extends HostileEntity{
                 // Принудительно устанавливаем камеру
                 player.networkHandler.requestTeleport(snap.x(), snap.y(), snap.z(), snap.yaw(), snap.pitch());
                 player.velocityDirty = true;
-                this.getEntityWorld().playSound(
+                this.getWorld().playSound(
                         null,
                         player.getX(),
                         player.getY(),
@@ -317,11 +315,11 @@ public class RknChanEntity extends HostileEntity{
     }
 
     private void executeShuffleAttack() {
-        List<ServerPlayerEntity> players = this.getEntityWorld().getEntitiesByClass(ServerPlayerEntity.class, this.getBoundingBox().expand(30.0), p -> p.isAlive() && !p.isCreative());
+        List<ServerPlayerEntity> players = this.getWorld().getEntitiesByClass(ServerPlayerEntity.class, this.getBoundingBox().expand(30.0), p -> p.isAlive() && !p.isCreative());
 
         for (ServerPlayerEntity player : players) {
             PlayerInventory inv = player.getInventory();
-            int selectedSlot = inv.getSelectedSlot(); // Текущий слот в хотбаре (от 0 до 8)
+            int selectedSlot = inv.selectedSlot; // Текущий слот в хотбаре (от 0 до 8)
 
             // Выбираем случайный слот из основного инвентаря (0-35).
             // Это не затронет броню (36-39) и левую руку (40).
@@ -337,7 +335,7 @@ public class RknChanEntity extends HostileEntity{
 
             }
         }
-        this.getEntityWorld().playSound(
+        this.getWorld().playSound(
                 null,
                 this.getX(),
                 this.getY(),
@@ -346,16 +344,6 @@ public class RknChanEntity extends HostileEntity{
                 SoundCategory.HOSTILE,
                 1.0f, 1.0f
         );
-    }
-
-    @Override
-    public void writeData(WriteView view) {
-        super.writeData(view);
-    }
-
-    @Override
-    public void readData(ReadView view) {
-        super.readData(view);
     }
 
     private final ServerBossBar bossBar = new ServerBossBar(
@@ -378,8 +366,8 @@ public class RknChanEntity extends HostileEntity{
         this.bossBar.removePlayer(player); // Прячем боссбар от игрока
     }
     @Override
-    protected void mobTick(ServerWorld world) {
-        super.mobTick(world);
+    protected void mobTick() {
+        super.mobTick();
 
         // Вычисляем процент здоровья (текущее / максимальное) от 0.0f до 1.0f
         this.bossBar.setPercent(this.getHealth() / this.getMaxHealth());

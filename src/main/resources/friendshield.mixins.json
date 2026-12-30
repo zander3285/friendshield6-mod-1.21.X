@@ -4,7 +4,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractFurnaceBlockEntityMixin",
-    "ClientPlayerEntityMixin",
     "CraftingScreenHandlerMixin",
     "EnderChestBlockMixin",
     "EnderChestInventoryAccessor",
@@ -13,7 +12,8 @@
     "FurnaceCookTimeMixin",
     "MobEntityMixin",
     "ShapedRecipeMixin",
-    "SlotMixin"
+    "SlotMixin",
+    "StructureTemplateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

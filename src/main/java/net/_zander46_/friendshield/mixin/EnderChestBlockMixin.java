@@ -25,7 +25,7 @@ public class EnderChestBlockMixin {
 
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true)
     private void onUseEnderChest(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit, CallbackInfoReturnable<ActionResult> cir) {
-        if (!world.isClient() && player instanceof ServerPlayerEntity serverPlayer && ModCommandManager.isBannedEchestMixinEnabled()) {
+        if (!world.isClient && player instanceof ServerPlayerEntity serverPlayer && ModCommandManager.isBannedEchestMixinEnabled()) {
 
             if(VpnHelper.isVpnNearby(world, pos)){return;}
 

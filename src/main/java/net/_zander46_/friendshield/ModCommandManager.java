@@ -10,6 +10,11 @@ public class ModCommandManager {
     private static boolean BannedElytraMixin = true;
     public static boolean isBannedElytraMixinEnabled() {return BannedElytraMixin;}
     public static void setBannedElytraMixin(boolean enabled) {BannedElytraMixin = enabled;}
+    private static boolean clientElytraRestricted = false;
+    public static boolean isElytraRestricted(boolean client) {
+        return client ? clientElytraRestricted : isBannedElytraMixinEnabled();
+    }
+    public static void setClientElytraRestricted(boolean restricted) {clientElytraRestricted = restricted;}
 
     private static boolean BannedFurnaceMixin = true;
     public static boolean isBannedFurnaceMixinEnabled() {return BannedFurnaceMixin;}
